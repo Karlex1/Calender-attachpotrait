@@ -1,0 +1,28 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function isValidEvent(eventId) {
+      return request.resource.data.keys().hasOnly(['id', 'title', 'date', 'time', 'color'])
+        && request.resource.data.keys().hasAll(['id', 'title', 'date', 'time', 'color'])
+        && request.resource.data.id == eventId
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 80
+        && request.resource.data.date is string
+        && request.resource.data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.time is string
+        && request.resource.data.time.matches('^([01][0-9]|2[0-3]):[0-5][0-9]$')
+        && request.resource.data.color in ['green', 'lilac', 'peach'];
+    }
+
+    match /users/{userId}/events/{eventId} {
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId) && isValidEvent(eventId);
+    }
+  }
+}
