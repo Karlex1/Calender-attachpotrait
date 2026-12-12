@@ -20,7 +20,7 @@ button { color: inherit; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #809882; outline-offset: 3px; }
 .app-shell { min-height: 100vh; display: grid; grid-template-columns: 248px minmax(0, 1fr); max-width: 1720px; margin: 0 auto; }
 
-.sidebar { min-height: 100vh; background: #fbfaf6; border-right: 1px solid #eceae4; padding: 28px 18px 17px; display: flex; flex-direction: column; }
+.sidebar { position: sticky; top: 0; align-self: start; height: 100vh; min-height: 0; overflow-y: auto; background: #fbfaf6; border-right: 1px solid #eceae4; padding: 28px 18px 17px; display: flex; flex-direction: column; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #333d35; font: 600 23px var(--serif); letter-spacing: -.8px; padding: 0 10px; }
 .brand-mark { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 50%; background: #788f7b; color: #fff; font: italic 22px var(--serif); }
 .brand-period { color: #82927d; }
@@ -44,6 +44,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .sync-card button span { margin-left: 3px; }
 .profile-button { width: 100%; display: flex; align-items: center; gap: 10px; padding: 0 3px; border: 0; background: transparent; text-align: left; cursor: pointer; }
 .avatar { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 50%; background: #d7b8a5; color: #554235; font: 15px var(--serif); }
+.avatar img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
 .profile-button strong, .profile-button small { display: block; }
 .profile-button strong { font-size: 10px; font-weight: 600; }
 .profile-button small { margin-top: 3px; color: #96978f; font-size: 9px; }
@@ -68,12 +69,14 @@ h1 { margin: 9px 0 5px; font: 500 31px/1.2 var(--serif); letter-spacing: -.6px; 
 h1 em { color: #758b75; font-weight: 500; }
 .welcome-copy { margin: 0; color: #92958d; font-size: 11px; }
 .new-event-button { display: flex; align-items: center; gap: 7px; height: 35px; padding: 0 14px; border: 0; border-radius: 5px; background: #637d68; color: white; font-size: 10px; font-weight: 600; cursor: pointer; transition: background .2s, transform .2s; }
+.new-event-button[hidden], #addCalendarEvent[hidden] { display: none; }
 .new-event-button:hover, .save-button:hover { background: #506a56; transform: translateY(-1px); }
 .new-event-button span { font-size: 16px; font-weight: 400; }
 .calendar-toolbar { display: flex; align-items: center; justify-content: space-between; margin: 0 0 13px; }
 .month-heading { display: flex; align-items: center; gap: 10px; }
 .month-heading h2 { margin: 0; font: 500 19px var(--serif); }
 .today-pill { padding: 4px 7px; border: 1px solid #dfe4da; border-radius: 3px; color: #73846f; font-size: 7px; font-weight: 700; letter-spacing: .6px; }
+.calendar-source-badge { padding: 4px 7px; border-radius: 3px; background: #edf0e9; color: #61745f; font-size: 7px; font-weight: 600; }
 .calendar-controls { display: flex; align-items: center; gap: 4px; }
 .arrow-button { width: 27px; height: 27px; border: 1px solid #e7e5de; border-radius: 5px; background: #fbfaf7; color: #687165; font: 20px/1 var(--serif); cursor: pointer; }
 .arrow-button:hover, .view-button:hover { background: #efeee8; }
@@ -172,14 +175,75 @@ h1 em { color: #758b75; font-weight: 500; }
 .cancel-button, .save-button { height: 34px; padding: 0 13px; border-radius: 5px; font-size: 10px; cursor: pointer; }
 .cancel-button { border: 1px solid #e4e3db; background: transparent; color: #777e74; }
 .save-button { border: 0; background: #637d68; color: white; font-weight: 600; }
+.settings-dialog { width: min(100% - 32px, 500px); max-height: min(90vh, 760px); overflow-y: auto; }
+.settings-content { display: grid; gap: 18px; }
+.settings-profile { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 7px; background: #f0efe8; }
+.settings-avatar { width: 44px; height: 44px; flex: 0 0 auto; }
+.settings-profile strong, .settings-profile small { display: block; }
+.settings-profile strong { font-size: 12px; }
+.settings-profile small { margin-top: 4px; color: #96978f; font-size: 10px; }
+.settings-section { display: grid; gap: 8px; }
+.settings-section h3 { margin: 0 0 2px; font: 500 17px var(--serif); }
+.settings-section label { color: #788073; font-size: 9px; font-weight: 600; }
+.settings-section select, .settings-section input { width: 100%; height: 38px; padding: 0 10px; border: 1px solid #e4e3db; border-radius: 5px; background: #fffefa; color: #4d554c; font-size: 10px; }
+.settings-section p { margin: 0; color: #8d9189; font-size: 9px; line-height: 1.5; }
+.settings-action { min-height: 34px; padding: 0 12px; border: 0; border-radius: 5px; background: #637d68; color: white; font-size: 10px; font-weight: 600; cursor: pointer; }
+.settings-action:disabled { opacity: .6; cursor: wait; }
+.settings-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.settings-sign-out { justify-self: end; }
 .toast { position: fixed; z-index: 20; bottom: 22px; left: 50%; max-width: calc(100vw - 32px); padding: 11px 16px; border: 1px solid rgba(255,255,255,.1); border-radius: 6px; background: #344339; color: #fff; font-size: 10px; box-shadow: 0 8px 25px rgba(37,44,37,.2); opacity: 0; pointer-events: none; transform: translate(-50%, 10px); transition: opacity .2s, transform .2s; }
 .toast.visible { opacity: 1; transform: translate(-50%, 0); }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e7e9e2;
+  --muted: #a4aaa0;
+  --paper: #262c25;
+  --canvas: #171b17;
+  --green: #9aad96;
+  --green-dark: #b7c8b3;
+  --line: #394038;
+}
+:root[data-theme="dark"] body { background: var(--canvas); color: var(--ink); }
+:root[data-theme="dark"] .sidebar { background: #20261f; border-color: #343b33; }
+:root[data-theme="dark"] .brand, :root[data-theme="dark"] .breadcrumb strong { color: #e1e6dc; }
+:root[data-theme="dark"] .today-button, :root[data-theme="dark"] .arrow-button, :root[data-theme="dark"] .view-button { border-color: #41483f; color: #c2c9bd; }
+:root[data-theme="dark"] .nav-link { color: #b3b9ae; }
+:root[data-theme="dark"] .nav-link.active, :root[data-theme="dark"] .calendar-source-badge { background: #303a30; color: #c1d2bd; }
+:root[data-theme="dark"] .sync-card, :root[data-theme="dark"] .settings-profile { background: #2b322a; }
+:root[data-theme="dark"] .sync-card p, :root[data-theme="dark"] .event-details strong { color: #d1d7cc; }
+:root[data-theme="dark"] .topbar { border-color: #343b33; }
+:root[data-theme="dark"] .calendar-paper { background-color: #2a312a; background-image: linear-gradient(110deg, rgba(31,36,31,.78), rgba(31,36,31,.65)), var(--wallpaper); }
+:root[data-theme="dark"] .calendar-paper.has-wallpaper { background-image: linear-gradient(110deg, rgba(31,36,31,.76), rgba(31,36,31,.62)), var(--wallpaper); }
+:root[data-theme="dark"] .paper-month-row h3, :root[data-theme="dark"] .day-number, :root[data-theme="dark"] .event-label { color: #e0e5da; }
+:root[data-theme="dark"] .weekday-row, :root[data-theme="dark"] .paper-kicker, :root[data-theme="dark"] .paper-year, :root[data-theme="dark"] .paper-footer { color: #b0b8ac; }
+:root[data-theme="dark"] .calendar-grid, :root[data-theme="dark"] .day-cell { border-color: rgba(210,220,204,.2); }
+:root[data-theme="dark"] .day-cell { background: rgba(23,28,23,.28); }
+:root[data-theme="dark"] .day-cell:hover { background: rgba(44,55,44,.8); }
+:root[data-theme="dark"] .day-cell.outside-month { background: rgba(23,28,23,.5); color: #8b9488; }
+:root[data-theme="dark"] .outside-month .day-number { color: #8b9488; }
+:root[data-theme="dark"] .event-row { background: #252c25; border-color: #3b433a; }
+:root[data-theme="dark"] .event-details small, :root[data-theme="dark"] .settings-profile small { color: #a4ab9f; }
+:root[data-theme="dark"] .focus-card { background: #2c352c; }
+:root[data-theme="dark"] .focus-card h3 { color: #dce5d8; }
+:root[data-theme="dark"] .focus-card p, :root[data-theme="dark"] .focus-card-top { color: #a9b5a6; }
+:root[data-theme="dark"] .focus-modal, :root[data-theme="dark"] .event-dialog { background: #222820; color: var(--ink); border-color: #3a4339; }
+:root[data-theme="dark"] .focus-modal h2, :root[data-theme="dark"] .timer-display, :root[data-theme="dark"] .settings-section h3 { color: #dce5d8; }
+:root[data-theme="dark"] .event-dialog label, :root[data-theme="dark"] .settings-section label { color: #b1b9ad; }
+:root[data-theme="dark"] .settings-section p, :root[data-theme="dark"] .empty-events { color: #a4ab9f; }
+:root[data-theme="dark"] .event-dialog input, :root[data-theme="dark"] .event-dialog select, :root[data-theme="dark"] .settings-section input, :root[data-theme="dark"] .settings-section select { background: #2b322a; color: #e2e7df; border-color: #454d43; }
+:root[data-theme="dark"] .cancel-button, :root[data-theme="dark"] .timer-reset { background: transparent; color: #c0c8bb; border-color: #444c42; }
+:root[data-theme="dark"] .timer-progress { background: #394238; }
+:root[data-theme="dark"] .timer-presets button.selected { background: #303a30; color: #d0dfcb; border-color: #465044; }
+:root[data-theme="dark"] .sidebar-bottom .profile-button { color: #e2e7df; }
+:root[data-theme="dark"] .page-footer, :root[data-theme="dark"] .profile-button small { color: #a4ab9f; }
 
 @media (min-width: 1400px) { .main-content { padding-right: 75px; padding-left: 75px; } .day-cell { height: 50px; } .calendar-paper { min-height: 370px; } }
 @media (max-width: 1050px) { .app-shell { grid-template-columns: 205px minmax(0, 1fr); } .sidebar { padding-right: 13px; padding-left: 13px; } .main-content { padding-right: 30px; padding-left: 30px; } .day-cell { height: 39px; } }
 @media (max-width: 760px) {
   .app-shell { display: block; padding-bottom: 60px; }
   .sidebar { position: fixed; z-index: 5; inset: auto 0 0; min-height: 0; height: 57px; flex-direction: row; align-items: center; justify-content: space-around; padding: 4px 10px; border-top: 1px solid #e8e6de; border-right: 0; background: rgba(251,250,246,.96); backdrop-filter: blur(12px); }
+  :root[data-theme="dark"] .sidebar { background: rgba(32,38,31,.96); border-color: #343b33; }
   .brand, .today-button, .sidebar-label, .calendar-filter, .sidebar-bottom { display: none; }
   .side-nav { width: 100%; display: flex; justify-content: space-around; margin: 0; }
   .nav-link { min-width: 115px; justify-content: center; flex-direction: column; gap: 3px; padding: 4px 10px; font-size: 8px; }

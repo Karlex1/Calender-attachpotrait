@@ -41,7 +41,7 @@
         <div class="sidebar-bottom">
           <div class="sync-card">
             <div class="sync-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-5L4 8M4 5v3h3M4 13a8 8 0 0 0 14 5l2-2m0 3v-3h-3"/></svg></div>
-            <p>Your plans,<br />wherever you are.</p>
+            <p>Your calendar,<br />your way.</p>
             <button type="button" id="googleSyncButton">Sign in with Google <span aria-hidden="true">↗</span></button>
           </div>
           <button class="profile-button" id="authButton" type="button" aria-label="Sign in with Google">
@@ -61,7 +61,7 @@
               <span>Change mood</span>
             </button>
             <input id="wallpaperInput" type="file" accept="image/*" hidden />
-            <button class="icon-button sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="Turn timer sounds on" title="Timer sound off">
+            <button class="icon-button sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="Turn calendar and timer sounds on" title="App sounds off">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12"/></svg>
             </button>
             <button class="avatar top-avatar" id="authTopButton" type="button" aria-label="Sign in with Google">S</button>
@@ -81,6 +81,7 @@
           <div class="month-heading">
             <h2 id="monthTitle"></h2>
             <span class="today-pill" id="todayPill">TODAY</span>
+            <span class="calendar-source-badge" id="calendarSourceBadge">Sunday events</span>
           </div>
           <div class="calendar-controls">
             <button class="arrow-button" id="previousMonth" type="button" aria-label="Previous month">‹</button>
@@ -144,7 +145,7 @@
           <button class="timer-start" id="timerStartButton" type="button">Start focusing <span>→</span></button>
           <button class="timer-reset" id="timerResetButton" type="button" aria-label="Reset timer">↺</button>
         </div>
-        <div class="timer-sound-note" id="timerSoundNote">A gentle chime will let you know when time is up.</div>
+        <div class="timer-sound-note" id="timerSoundNote">Turn on app sounds above for page turns and a gentle focus timer chime.</div>
       </section>
     </div>
 
@@ -166,6 +167,48 @@
         </label>
         <div class="dialog-actions"><button class="cancel-button" id="cancelEventButton" type="button">Cancel</button><button class="save-button" type="submit">Save event</button></div>
       </form>
+    </dialog>
+
+    <dialog class="event-dialog settings-dialog" id="settingsDialog">
+      <div class="settings-content">
+        <div class="dialog-heading">
+          <div><span class="eyebrow">YOUR SPACE</span><h2>Account & preferences</h2></div>
+          <button class="modal-close dialog-close" id="closeSettingsButton" type="button" aria-label="Close settings">×</button>
+        </div>
+        <div class="settings-profile">
+          <span class="avatar settings-avatar" id="settingsAvatar">S</span>
+          <div><strong id="settingsName">Your calendar</strong><small id="settingsEmail"></small></div>
+        </div>
+        <section class="settings-section">
+          <h3>Calendar data</h3>
+          <label for="eventSourceSelect">Show events from</label>
+          <select id="eventSourceSelect">
+            <option value="firebase">Sunday events</option>
+            <option value="google">Google Calendar (primary, read-only)</option>
+          </select>
+          <p id="calendarSourceHelp">Your Sunday events are stored in your Firebase account.</p>
+          <button class="settings-action" id="connectGoogleCalendarButton" type="button">Connect Google Calendar</button>
+        </section>
+        <section class="settings-section">
+          <h3>Appearance</h3>
+          <label for="themeSelect">Theme</label>
+          <select id="themeSelect">
+            <option value="light">Sage light</option>
+            <option value="dark">Evening dark</option>
+          </select>
+        </section>
+        <section class="settings-section">
+          <h3>Image for <span id="monthImageTarget"></span></h3>
+          <label for="monthImageUrl">Public Google Drive image URL</label>
+          <input id="monthImageUrl" type="url" placeholder="https://drive.google.com/file/d/…" />
+          <p>Share the image with “Anyone with the link”. It will only be used for this month in this browser.</p>
+          <div class="settings-actions">
+            <button class="settings-action" id="applyMonthImageButton" type="button">Use for this month</button>
+            <button class="cancel-button" id="clearMonthImageButton" type="button">Clear month image</button>
+          </div>
+        </section>
+        <button class="cancel-button settings-sign-out" id="settingsSignOutButton" type="button">Sign out</button>
+      </div>
     </dialog>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
